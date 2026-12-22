@@ -1,6 +1,6 @@
-# EcoServe Supply
+# Shiva Disposal
 
-A production-oriented storefront with 119 disposable and foodservice products. It includes catalog search, category filtering, persistent cart, automatic wholesale pricing, delivery-zone shipping, Stripe Checkout, WhatsApp ordering, Supabase customer accounts, order webhooks, and an admin inventory dashboard.
+A production-oriented storefront with 123 disposable and foodservice products. It includes a product-type sidebar, size and subcategory filtering, catalog search, persistent cart, automatic wholesale pricing, delivery-zone shipping, Stripe Checkout, WhatsApp ordering, customer accounts, and an admin dashboard.
 
 ## Stack
 

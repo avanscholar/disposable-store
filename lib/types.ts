@@ -5,6 +5,8 @@ export type Product = {
   name: string;
   slug: string;
   category: string;
+  productType: string;
+  subcategory: string;
   description: string;
   image: string;
   unitLabel: string;

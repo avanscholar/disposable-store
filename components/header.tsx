@@ -13,7 +13,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link href="/" className="brand"><span className="brand-mark"><PackageCheck size={22} /></span><span>EcoServe<small>SUPPLY</small></span></Link>
+        <Link href="/" className="brand"><span className="brand-mark"><PackageCheck size={22} /></span><span>Shiva<small>DISPOSAL</small></span></Link>
         <nav className={open ? "nav open" : "nav"}>
           {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
           <Link href="/account" className="mobile-only" onClick={() => setOpen(false)}>Account</Link>

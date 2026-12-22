@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-heading" });
 
 export const metadata: Metadata = {
-  title: { default: "EcoServe Supply | Disposable & Foodservice Supplies", template: "%s | EcoServe Supply" },
+  title: { default: "Shiva Disposal | Disposable & Foodservice Supplies", template: "%s | Shiva Disposal" },
   description: "Wholesale disposable tableware, drinkware, food packaging, cutlery, and hygiene products.",
 };
 

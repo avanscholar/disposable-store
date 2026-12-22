@@ -122,6 +122,10 @@ const productNames = [
   "Deli 16oz Container",
   "16oz Tumbler Glass With Lid",
   "500ml White Paper Bowl With Lid",
+  "Disposable Glass – 100ml",
+  "Disposable Glass – 200ml",
+  "Small Disposable Glass",
+  "Juice Glass – 200ml",
 ] as const;
 
 const categoryImages: Record<string, string> = {
@@ -153,6 +157,39 @@ function slugify(value: string) {
   return value.toLowerCase().replaceAll("–", "-").replaceAll("—", "-").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
+function productTypeFor(name: string) {
+  const value = name.toLowerCase();
+  if (value.includes("spoon")) return "Spoons";
+  if (["dome lid", "milky lid", "transparent lid", "coffee cup lid", "f-1 lid", "f-2 lid", "f-3 lid"].some((term) => value.startsWith(term))) return "Lids";
+  if (["glass", "cup", "tumbler"].some((term) => value.includes(term))) return "Glasses";
+  if (value.includes("plate")) return "Plates";
+  if (["fork", "knife", "straw"].some((term) => value.includes(term))) return "Cutlery & Straws";
+  if (["container", "jar", "bowl", "bucket", "box", "tray", "tub", "deli"].some((term) => value.includes(term))) return "Containers";
+  return "Other Products";
+}
+
+function subcategoryFor(name: string, productType: string) {
+  const size = name.match(/\b\d+(?:\.\d+)?\s?(?:ml|oz|kg|g|mm)\b/i)?.[0];
+  if (size) return size.replace(" ", "");
+  const portions = name.match(/\b\d+-Portion\b/i)?.[0];
+  if (portions) return portions;
+  const value = name.toLowerCase();
+  if (value.includes("small")) return "Small";
+  if (value.includes("medium")) return "Medium";
+  if (value.includes("large")) return "Large";
+  if (value.includes("juice")) return "Juice Glass";
+  if (value.includes("coffee")) return "Coffee Cup";
+  if (value.includes("dessert")) return "Dessert";
+  if (value.includes("soup")) return "Soup";
+  if (value.includes("table")) return "Table Spoon";
+  if (value.includes("tea")) return "Tea Spoon";
+  if (value.includes("falooda")) return "Falooda Spoon";
+  if (value.includes("round")) return "Round";
+  if (value.includes("square")) return "Square";
+  if (value.includes("transparent")) return "Transparent";
+  return productType === "Glasses" ? "General Glasses" : "General";
+}
+
 const basePrices: Record<string, number> = {
   "Plastic Containers": 35,
   "Kraft Food Packaging": 45,
@@ -167,6 +204,7 @@ const basePrices: Record<string, number> = {
 
 export const products: Product[] = productNames.map((name, index) => {
   const category = categoryFor(name);
+  const productType = productTypeFor(name);
   const packMatch = name.match(/Pack of (\d+)|– (\d+) Pieces/i);
   const isPack = Boolean(packMatch);
   const samplePrice = basePrices[category] + (index % 6) * 5;
@@ -175,6 +213,8 @@ export const products: Product[] = productNames.map((name, index) => {
     name,
     slug: slugify(name),
     category,
+    productType,
+    subcategory: subcategoryFor(name, productType),
     description: `${name} for restaurants, takeaway service, catering, and events. Temporary sample price in INR.`,
     image: categoryImages[category],
     unitLabel: isPack ? "pack" : "piece",
@@ -191,3 +231,4 @@ export const products: Product[] = productNames.map((name, index) => {
 });
 
 export const categories = ["All", ...Array.from(new Set(products.map((product) => product.category)))];
+export const productTypes = ["All Products", "Spoons", "Glasses", "Containers", "Plates", "Cutlery & Straws", "Lids", "Other Products"];
