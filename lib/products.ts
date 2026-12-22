@@ -129,15 +129,23 @@ const productNames = [
 ] as const;
 
 const categoryImages: Record<string, string> = {
-  "Plastic Containers": "https://images.unsplash.com/photo-1610562275255-03b7fa0d4655?auto=format&fit=crop&w=900&q=80",
-  "Kraft Food Packaging": "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=900&q=80",
-  "Cups & Drinkware": "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=900&q=80",
-  "Cutlery & Straws": "https://images.unsplash.com/photo-1584346133934-a3afd2a33c4c?auto=format&fit=crop&w=900&q=80",
-  Lids: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=900&q=80",
-  "Styrofoam Packaging": "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=900&q=80",
-  Jars: "https://images.unsplash.com/photo-1610562275255-03b7fa0d4655?auto=format&fit=crop&w=900&q=80",
-  "Aluminium Containers": "https://images.unsplash.com/photo-1610562275255-03b7fa0d4655?auto=format&fit=crop&w=900&q=80",
-  "Bagasse Packaging": "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=900&q=80",
+  "Plastic Containers": "https://upload.wikimedia.org/wikipedia/commons/7/79/Plastic_Pactiv_food_container.JPG",
+  "Kraft Food Packaging": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Oysterpail.jpg",
+  "Cups & Drinkware": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Plastic_cups.jpg",
+  "Cutlery & Straws": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fork%2C_knife_and_spoon_made_of_bamboo_on_a_plate.jpg",
+  Lids: "https://upload.wikimedia.org/wikipedia/commons/8/86/Polypropylene_lid.JPG",
+  "Styrofoam Packaging": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Polystrenefoamtakeout.jpg",
+  Jars: "https://upload.wikimedia.org/wikipedia/commons/9/92/Grams_Jar_Nicer_photo.jpg",
+  "Aluminium Containers": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Aluminium_take-out_food_tray_with_cover.jpg",
+  "Bagasse Packaging": "https://upload.wikimedia.org/wikipedia/commons/0/04/Empty_BJ%27s_Cornstarch_Containers.jpg",
+};
+
+const productTypeImages: Record<string, string> = {
+  Spoons: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fork%2C_knife_and_spoon_made_of_bamboo_on_a_plate.jpg",
+  Glasses: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Plastic_cups.jpg",
+  Plates: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Paper_plates_-_isolated.png",
+  "Cutlery & Straws": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fork%2C_knife_and_spoon_made_of_bamboo_on_a_plate.jpg",
+  Lids: "https://upload.wikimedia.org/wikipedia/commons/8/86/Polypropylene_lid.JPG",
 };
 
 function categoryFor(name: string) {
@@ -216,7 +224,7 @@ export const products: Product[] = productNames.map((name, index) => {
     productType,
     subcategory: subcategoryFor(name, productType),
     description: `${name} for restaurants, takeaway service, catering, and events. Temporary sample price in INR.`,
-    image: categoryImages[category],
+    image: productTypeImages[productType] || categoryImages[category],
     unitLabel: isPack ? "pack" : "piece",
     packSize: isPack ? Number(packMatch?.[1] || packMatch?.[2] || 1) : 1,
     weightKg: category.includes("Styrofoam") ? 0.03 : category.includes("Plastic") ? 0.08 : 0.05,
