@@ -18,5 +18,3 @@ export type Product = {
 };
 
 export type CartItem = { product: Product; quantity: number };
-
-export type ShippingZone = "local" | "regional" | "national";

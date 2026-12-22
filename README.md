@@ -1,6 +1,8 @@
 # Shiva Disposal
 
-A production-oriented storefront with 123 disposable and foodservice products. It includes a product-type sidebar, size and subcategory filtering, catalog search, persistent cart, automatic wholesale pricing, delivery-zone shipping, Stripe Checkout, WhatsApp ordering, customer accounts, and an admin dashboard.
+A production-oriented storefront with 123 disposable and foodservice products. It includes a product-type sidebar, size and subcategory filtering, catalog search, persistent cart, automatic wholesale pricing, distance-based shipping, Stripe Checkout, WhatsApp ordering, customer accounts, and an admin dashboard.
+
+Delivery is free for the first 5 km. Beyond that radius, shipping is charged at ₹10 per additional kilometre.
 
 ## Stack
 

@@ -23,7 +23,7 @@ export async function POST(request: Request) {
           stripe_session_id: session.id,
           customer_email: session.customer_details?.email,
           amount_total: (session.amount_total || 0) / 100,
-          shipping_zone: session.metadata?.zone,
+          shipping_distance_km: Number(session.metadata?.distanceKm || 0),
           status: "paid",
         }).select("id").single();
         if (error) throw error;

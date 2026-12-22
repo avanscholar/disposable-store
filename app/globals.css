@@ -108,6 +108,8 @@ main { min-height:65vh; }
 .credits-list h2 { margin:5px 0; font:800 17px var(--font-heading); }
 .credits-list p { margin:0; color:var(--muted); font-size:12px; }
 @media(max-width:700px) { .credits-list article { align-items:flex-start; flex-direction:column; } }
+.order-summary input { height:44px; padding:0 12px; border:1px solid var(--line); border-radius:9px; background:white; color:var(--ink); }
+.order-summary label small { color:var(--green); font-size:10px; line-height:1.5; }
 .wholesale-section { max-width:1184px; margin:20px auto 100px; padding:70px; border-radius:28px; background:var(--green-dark); color:white; display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; }
 .eyebrow.light { color:var(--lime); }
 .wholesale-section>div>p { line-height:1.7; color:#cbd8d3; }

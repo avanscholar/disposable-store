@@ -14,10 +14,13 @@ create table if not exists public.orders (
   user_id uuid references auth.users(id) on delete set null,
   customer_email text,
   amount_total numeric(12,2) not null default 0,
-  shipping_zone text,
+  shipping_distance_km numeric(8,2),
   status text not null default 'pending',
   created_at timestamptz not null default now()
 );
+
+-- Adds distance tracking when upgrading a database created with an older schema.
+alter table public.orders add column if not exists shipping_distance_km numeric(8,2);
 
 create table if not exists public.order_items (
   id bigint generated always as identity primary key,

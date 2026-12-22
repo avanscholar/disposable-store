@@ -1,13 +1,8 @@
-import type { ShippingZone } from "./types";
+export const FREE_DELIVERY_KM = 5;
+export const SHIPPING_RATE_PER_KM = 10;
 
-const zoneRates: Record<ShippingZone, { base: number; perKg: number; freeAt: number }> = {
-  local: { base: 79, perKg: 8, freeAt: 999 },
-  regional: { base: 149, perKg: 16, freeAt: 1999 },
-  national: { base: 249, perKg: 25, freeAt: 3999 },
-};
-
-export function calculateShipping(zone: ShippingZone, weightKg: number, subtotal: number) {
-  const rate = zoneRates[zone];
-  if (subtotal >= rate.freeAt) return 0;
-  return Math.round((rate.base + rate.perKg * weightKg) * 100) / 100;
+export function calculateShipping(distanceKm: number) {
+  const safeDistance = Number.isFinite(distanceKm) ? Math.max(0, distanceKm) : 0;
+  if (safeDistance <= FREE_DELIVERY_KM) return 0;
+  return Math.round((safeDistance - FREE_DELIVERY_KM) * SHIPPING_RATE_PER_KM);
 }
