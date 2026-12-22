@@ -15,7 +15,7 @@ export function CartPage() {
   const subtotal = useMemo(() => items.reduce((sum, item) => sum + getUnitPrice(item.product, item.quantity) * item.quantity, 0), [items]);
   const shipping = calculateShipping(distanceKm);
   const total = subtotal + shipping;
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919711716454";
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919315514253";
   const whatsappText = encodeURIComponent(`Hello! I would like to place this order:\n${items.map((item) => `• ${item.quantity} × ${item.product.name} — ${formatCurrency(getUnitPrice(item.product, item.quantity) * item.quantity)}`).join("\n")}\nDelivery distance: ${distanceKm} km\nShipping: ${shipping ? formatCurrency(shipping) : "Free"}\nEstimated total: ${formatCurrency(total)}`);
 
   async function checkout() {
